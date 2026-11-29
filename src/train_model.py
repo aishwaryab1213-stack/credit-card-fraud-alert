@@ -77,15 +77,10 @@ print(classification_report(
     test_predictions,
     zero_division=0
 ))
-print("TEST PR-AUC:",
-      average_precision_score(y_test, test_probabilities))
-print("TEST ROC-AUC:",
-      roc_auc_score(y_test, test_probabilities))
+print("TEST PR-AUC:",average_precision_score(y_test, test_probabilities))
+print("TEST ROC-AUC:",roc_auc_score(y_test, test_probabilities))
 Path("models").mkdir(exist_ok=True)
 joblib.dump(best_model, "models/fraud_model.joblib")
-joblib.dump(
-    list(X.columns),
-    "models/feature_names.joblib"
-)
+joblib.dump(list(X.columns),"models/feature_names.joblib")
 print("\nMODEL SAVED SUCCESSFULLY!")
 print("Saved as: models/fraud_model.joblib")
